@@ -51,8 +51,16 @@ SCREEN_LOAD_S = max(SETTLE_MS, int(MOVEMENT.get("screen_load_ms", 600))) / 1000.
 SCROLL_CFG = ui_map.get("scroll", {})
 SCROLL_TICKS = int(SCROLL_CFG.get("ticks", 800))
 SCROLL_SETTLE_S = max(SETTLE_MS, int(SCROLL_CFG.get("settle_ms", 500))) / 1000.0
-
 SCREENS = ui_map["screens"]
+
+DEFAULT_SCREEN_LOAD_MS = max(SETTLE_MS, int(MOVEMENT.get("screen_load_ms", 600)))
+
+def screen_load_s(screen_name):
+    """Pre-scroll load wait for one screen. A 'screen_load_ms' key
+    inside that screen's ui_map block overrides the global value."""
+    ms = SCREENS[screen_name].get("screen_load_ms", DEFAULT_SCREEN_LOAD_MS)
+    return max(SETTLE_MS, int(ms)) / 1000.0
+
 
 def move_rel(dx, dy, delay_ms=SETTLE_MS):
     """Chunked relative move: big moves split into <=MAX_MOVE_UNITS
@@ -94,8 +102,10 @@ class Cursor:
         move_rel(x - self.x, y - self.y, delay_ms)
         self.x, self.y = x, y
 
-    def click_abs(self, x, y):
+    def click_abs(self, x, y, wait_s=0.0):
         self.go_to(x, y)
+        if wait_s > 0:
+            time.sleep(wait_s)
         mouse.click(Mouse.LEFT_BUTTON)
         time.sleep(0.2)
 
@@ -149,7 +159,9 @@ def ensure_view(screen_name, view_name):
         if direction is None:
             log(f"WARN: unknown view '{view_name}', skipping scroll")
             return
-        time.sleep(SCREEN_LOAD_S)   # let the screen finish loading first
+        load_s = screen_load_s(screen_name)
+        log(f"Wait {load_s:.1f}s for '{screen_name}' to load before scroll")
+        time.sleep(load_s)
         log(f"Scroll {direction} {SCROLL_TICKS} for view '{view_name}'")
         scroll(direction, SCROLL_TICKS)
         state["view"] = view_name
@@ -203,7 +215,10 @@ def navigate_to_screen(screen_name):
             ensure_view(parent, parent_view)
         log(f"Enter screen '{name}' via target '{entry['target']}'")
         tgt = TARGET_INDEX[entry["target"]][2]
-        cursor.click_abs(int(tgt["x"]), int(tgt["y"]))
+        wait_s = float(tgt.get("wait_before", 0) or 0)
+        if wait_s:
+            log(f"Waiting {wait_s}s on '{parent}' before entering '{name}'")
+        cursor.click_abs(int(tgt["x"]), int(tgt["y"]), wait_s=wait_s)
         state["screen"], state["view"] = name, None
 
 def go(target_name):

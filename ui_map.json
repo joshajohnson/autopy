@@ -24,7 +24,7 @@
     "applications": {
       "enter": { "target": "applications", "parent": "main" },
       "targets": {
-        "vehicle_settings": { "x": 720,  "y": 528 },
+        "vehicle_settings": { "x": 720,  "y": 528, "wait_before": 1 },
         "carplay":          { "x": 1500, "y": 528, "terminal": true }
       }
     },
@@ -32,13 +32,14 @@
     "vehicle_settings": {
       "enter": { "target": "vehicle_settings", "parent": "applications" },
       "targets": {
-        "settings_list": { "x": 1635, "y": 188 }
+        "settings_list": { "x": 1635, "y": 188, "wait_before": 1 }
       }
     },
 
     "settings_list": {
       "enter": { "target": "settings_list", "parent": "vehicle_settings" },
       "scrollable": true,
+      "screen_load_ms": 1000,
       "views": {
         "bottom": {
           "targets": {
@@ -107,7 +108,7 @@
         "seat": {
           "targets": {
             "ac_seat": { "x": 1660, "y": 450 }
-          },
+          }
         },
         "front": {
           "targets": {
@@ -149,7 +150,7 @@
         "sd_heat3":     { "x": 850, "y": 640 },
         "sd_heat2":     { "x": 940, "y": 640 },
         "sd_heat1":     { "x": 1040, "y": 640 },
-        "sd_off":       { "x": 1140 "y": 640 },
+        "sd_off":       { "x": 1140, "y": 640 },
         "sd_cool1":     { "x": 1240, "y": 640 },
         "sd_cool2":     { "x": 1340, "y": 640 },
         "sd_cool3":     { "x": 1450, "y": 640 }

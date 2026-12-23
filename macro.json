@@ -6,7 +6,7 @@
   "sections": [
     {
       "description": "Boot delay",
-      "active": false,
+      "active": true,
       "steps": [
         { "type": "wait", "seconds": 55 }
       ]
@@ -17,10 +17,10 @@
       "steps": [
         { "type": "wait", "seconds": 5 },
         { "type": "zero", "note": "Move to zero before starting" },
-        { "type": "go", "target": "elk_toggle" },
+        { "type": "go", "target": "seat_pos_1" },
         { "type": "go", "target": "dms_toggle" },
         { "type": "go", "target": "dms_confirm" },
-        { "type": "go", "target": "seat_pos_1" },
+        { "type": "go", "target": "elk_toggle" },
         { "type": "go", "target": "sd_cool3" },
         { "type": "go", "target": "sp_cool3" },
         { "type": "go", "target": "home" },
@@ -33,12 +33,12 @@
       "steps": [
         { "type": "wait", "seconds": 5 },
         { "type": "zero", "note": "Move to zero before starting" },
-        { "type": "go", "target": "elk_toggle" },
+        { "type": "go", "target": "seat_pos_1" },
         { "type": "go", "target": "dms_toggle" },
         { "type": "go", "target": "dms_confirm" },
-        { "type": "go", "target": "seat_pos_1" },
-        { "type": "go", "target": "sd_heat2" },
-        { "type": "go", "target": "sp_heat2" },
+        { "type": "go", "target": "elk_toggle" },
+        { "type": "go", "target": "sd_heat3" },
+        { "type": "go", "target": "sp_heat3" },
         { "type": "go", "target": "home" },
         { "type": "zero", "note": "Move back to zero" }
       ]
@@ -50,7 +50,7 @@
         { "type": "wait", "seconds": 5 },
         { "type": "zero", "note": "Move to zero before starting" },
         { "type": "go", "target": "sd_cool3" },
-        { "type": "go", "target": "sp_cool3" }
+        { "type": "go", "target": "sp_cool3" },
         { "type": "go", "target": "sd_mass_high" },
         { "type": "go", "target": "sp_mass_high" }
       ]
