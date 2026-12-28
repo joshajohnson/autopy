@@ -1,3 +1,13 @@
+__2026-12-24__: Added an Ora 5 (1920x1080) profile with a Driver Monitoring System (DMS) startup macro.
+
+* New `profiles/ora5/ui_map.json` and `profiles/ora5/macro.json`.
+* `profile.json` selects the active profile (`"ora5"` is currently active).
+* `code.py` now loads `profiles/<profile>/ui_map.json` and `macro.json`, falling back to the root files when `profile.json` or the profile folder is absent. The root files are now the Ora 5 versions.
+* Ora 5 macro only disables DMS (no seat, climate, or ELK steps). Sequence: car icon -> Monitoring -> compliance OK -> DMS toggle -> Confirm -> Home -> Android Auto.
+* The Ora 3 map and macro are preserved in `profiles/ora3/`. Set `"active_profile": "ora3"` in `profile.json` to switch back.
+
+See [Profiles (Ora 3 / Ora 5)](#profiles-ora-3--ora-5).
+
 __2026-10-14__: Updated macro.json and ui_map.json for Ora 03 MY23 (Australia) screen layouts and targets.
 
 Changes:
@@ -94,6 +104,54 @@ See the [ui_map.json documentation](ui_map_documentation.md) for details on how 
   ]
 }
 ```
+
+## Profiles (Ora 3 / Ora 5)
+
+The board loads one profile at a time. The active profile is named in
+`profile.json`:
+
+```json
+{
+  "active_profile": "ora5"
+}
+```
+
+Each profile lives in its own folder and contains both files the engine needs:
+
+```text
+profiles/
+├── ora3/
+│   ├── ui_map.json
+│   └── macro.json
+└── ora5/
+    ├── ui_map.json
+    └── macro.json
+```
+
+| Profile | Screen | Startup macro |
+|---|---|---|
+| `ora3` | 1920x720 | Existing Ora 3 setup: seat position, DMS, ELK, seat cooling/heating |
+| `ora5` | 1920x1080 | DMS off only: car icon -> Monitoring -> OK -> DMS toggle -> Confirm -> Home -> Android Auto |
+
+To deploy the Ora 5 profile to the board, copy:
+
+* `code.py`
+* `profile.json`
+* `profiles/ora5/ui_map.json`
+* `profiles/ora5/macro.json`
+* `lib/` (unchanged)
+
+To switch back to Ora 3, change `profile.json` to
+`"active_profile": "ora3"` and make sure `profiles/ora3/` is on the board.
+If `profile.json` is missing, `code.py` falls back to the root
+`ui_map.json` and `macro.json`. In this repository those root files are now the
+Ora 5 versions; Ora 3 remains available from `profiles/ora3/`.
+
+The Ora 5 target coordinates were derived from the supplied photos. They still
+need a live test in the vehicle; button positions can drift between software
+versions, and the DMS macro assumes DMS is ON after each boot (toggling it when
+it is already OFF would turn it back on). The compliance "OK" dialog is also
+assumed to appear when Monitoring is opened, as shown in the photo sequence.
 
 ---
 # 🚗 Car Settings Automation with Raspberry Pi Pico RP2040-Zero

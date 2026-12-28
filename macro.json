@@ -12,47 +12,19 @@
       ]
     },
     {
-      "description": "Startup settings - Summer",
+      "description": "Startup settings - Driver Monitoring System off + Android Auto",
       "active": true,
       "steps": [
         { "type": "wait", "seconds": 5 },
         { "type": "zero", "note": "Move to zero before starting" },
-        { "type": "go", "target": "seat_pos_1" },
+        { "type": "go", "target": "car_settings" },
+        { "type": "wait", "seconds": 2, "note": "Let the settings screen load" },
+        { "type": "go", "target": "monitoring_tab" },
+        { "type": "go", "target": "dms_ok" },
         { "type": "go", "target": "dms_toggle" },
         { "type": "go", "target": "dms_confirm" },
-        { "type": "go", "target": "elk_toggle" },
-        { "type": "go", "target": "sd_cool3" },
-        { "type": "go", "target": "sp_cool3" },
-        { "type": "go", "target": "home" },
-        { "type": "zero", "note": "Move back to zero" }
-      ]
-    },
-    {
-      "description": "Startup settings - Winter",
-      "active": false,
-      "steps": [
-        { "type": "wait", "seconds": 5 },
-        { "type": "zero", "note": "Move to zero before starting" },
-        { "type": "go", "target": "seat_pos_1" },
-        { "type": "go", "target": "dms_toggle" },
-        { "type": "go", "target": "dms_confirm" },
-        { "type": "go", "target": "elk_toggle" },
-        { "type": "go", "target": "sd_heat3" },
-        { "type": "go", "target": "sp_heat3" },
-        { "type": "go", "target": "home" },
-        { "type": "zero", "note": "Move back to zero" }
-      ]
-    },
-    {
-      "description": "testing locations",
-      "active": false,
-      "steps": [
-        { "type": "wait", "seconds": 5 },
-        { "type": "zero", "note": "Move to zero before starting" },
-        { "type": "go", "target": "sd_cool3" },
-        { "type": "go", "target": "sp_cool3" },
-        { "type": "go", "target": "sd_mass_high" },
-        { "type": "go", "target": "sp_mass_high" }
+        { "type": "go", "target": "exit_home" },
+        { "type": "go", "target": "android_auto" }
       ]
     }
   ]

@@ -34,10 +34,43 @@ def home_key(times=1):
         time.sleep(0.25)
 
 # ============================================================
-# Load the UI map (ALL movement/scroll tuning lives here)
+# Load the active profile
+# profile.json just contains {"active_profile": "ora5"}.
+# If it is missing, the root ui_map.json / macro.json are used.
+# Board copies that still have only the old root files therefore
+# keep working without any profile folder.
 # ============================================================
-with open("ui_map.json", "r") as f:
-    ui_map = json.load(f)
+def load_profile():
+    active = None
+    try:
+        with open("profile.json", "r") as f:
+            active = json.load(f).get("active_profile")
+    except (OSError, ValueError):
+        active = None
+
+    if active:
+        active = str(active)
+        ui_file = "profiles/" + active + "/ui_map.json"
+        macro_file = "profiles/" + active + "/macro.json"
+        try:
+            with open(ui_file, "r") as f:
+                loaded_ui = json.load(f)
+            with open(macro_file, "r") as f:
+                loaded_macro = json.load(f)
+            log("Using profile: " + active)
+            return active, loaded_ui, loaded_macro
+        except (OSError, ValueError) as exc:
+            log("Profile '" + active + "' failed: " + str(exc) +
+                " -> falling back to root files")
+
+    with open("ui_map.json", "r") as f:
+        loaded_ui = json.load(f)
+    with open("macro.json", "r") as f:
+        loaded_macro = json.load(f)
+    log("Using root ui_map.json / macro.json")
+    return "root", loaded_ui, loaded_macro
+
+PROFILE_NAME, ui_map, cfg = load_profile()
 
 SCREEN_W = int(ui_map["screen"]["width"])
 SCREEN_H = int(ui_map["screen"]["height"])
@@ -307,9 +340,6 @@ def run_step(step, delay_ms):
 # ============================================================
 # Main
 # ============================================================
-with open("macro.json", "r") as f:
-    cfg = json.load(f)
-
 conf = cfg.get("config") or cfg.get("configuracion") or {}
 reset_at_start = yes_no(
     conf.get("reset_pointer_at_start", conf.get("reiniciar_puntero_al_inicio")), True)

@@ -1,0 +1,59 @@
+{
+  "config": {
+    "reset_pointer_at_start": false,
+    "delay_between_steps_ms": 300
+  },
+  "sections": [
+    {
+      "description": "Boot delay",
+      "active": true,
+      "steps": [
+        { "type": "wait", "seconds": 55 }
+      ]
+    },
+    {
+      "description": "Startup settings - Summer",
+      "active": true,
+      "steps": [
+        { "type": "wait", "seconds": 5 },
+        { "type": "zero", "note": "Move to zero before starting" },
+        { "type": "go", "target": "seat_pos_1" },
+        { "type": "go", "target": "dms_toggle" },
+        { "type": "go", "target": "dms_confirm" },
+        { "type": "go", "target": "elk_toggle" },
+        { "type": "go", "target": "sd_cool3" },
+        { "type": "go", "target": "sp_cool3" },
+        { "type": "go", "target": "home" },
+        { "type": "zero", "note": "Move back to zero" }
+      ]
+    },
+    {
+      "description": "Startup settings - Winter",
+      "active": false,
+      "steps": [
+        { "type": "wait", "seconds": 5 },
+        { "type": "zero", "note": "Move to zero before starting" },
+        { "type": "go", "target": "seat_pos_1" },
+        { "type": "go", "target": "dms_toggle" },
+        { "type": "go", "target": "dms_confirm" },
+        { "type": "go", "target": "elk_toggle" },
+        { "type": "go", "target": "sd_heat3" },
+        { "type": "go", "target": "sp_heat3" },
+        { "type": "go", "target": "home" },
+        { "type": "zero", "note": "Move back to zero" }
+      ]
+    },
+    {
+      "description": "testing locations",
+      "active": false,
+      "steps": [
+        { "type": "wait", "seconds": 5 },
+        { "type": "zero", "note": "Move to zero before starting" },
+        { "type": "go", "target": "sd_cool3" },
+        { "type": "go", "target": "sp_cool3" },
+        { "type": "go", "target": "sd_mass_high" },
+        { "type": "go", "target": "sp_mass_high" }
+      ]
+    }
+  ]
+}

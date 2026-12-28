@@ -18,6 +18,24 @@ Make sure you clearly understand what is going to happen when this runs!
 
 ---
 
+## Profile selection
+
+`code.py` reads `profile.json` (for example
+`{"active_profile": "ora5"}`) and then loads:
+
+* `profiles/<active_profile>/ui_map.json`
+* `profiles/<active_profile>/macro.json`
+
+If `profile.json` is missing, or the selected profile folder cannot be read,
+the engine falls back to the root `ui_map.json` and `macro.json`.
+
+Current profiles:
+
+* `profiles/ora3/` - 1920x720 Ora 3 map/macro (the original setup)
+* `profiles/ora5/` - 1920x1080 Ora 5 map/macro (DMS off only)
+
+---
+
 ## 1. Global options (top of the file)
 
 These live at the start of `ui_map.json`, before the `"screens"` section.
