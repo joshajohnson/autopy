@@ -16,7 +16,7 @@
       "targets": {
         "home":         { "x": 1845, "y": 1040 },
         "car_settings": { "x": 1745, "y": 1040, "note": "Car icon in the bottom dock" },
-        "android_auto": { "x": 1005,  "y": 1040,  "terminal": true, "note": "Navigation/Android Auto icon in the bottom dock" }
+        "android_auto": { "x": 955,  "y": 1040,  "terminal": true, "note": "Navigation/Android Auto icon in the bottom dock" }
       }
     },
 

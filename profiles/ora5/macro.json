@@ -8,7 +8,7 @@
       "description": "Boot delay",
       "active": true,
       "steps": [
-        { "type": "wait", "seconds": 55 }
+        { "type": "wait", "seconds": 15 }
       ]
     },
     {
@@ -18,7 +18,7 @@
         { "type": "wait", "seconds": 5 },
         { "type": "zero", "note": "Move to zero before starting" },
         { "type": "go", "target": "car_settings" },
-        { "type": "wait", "seconds": 1, "note": "Let the settings screen load" },
+        { "type": "wait", "seconds": 2, "note": "Let the settings screen load" },
         { "type": "go", "target": "perception_tab" },
         { "type": "go", "target": "dms_ok" },
         { "type": "go", "target": "dms_toggle" },
